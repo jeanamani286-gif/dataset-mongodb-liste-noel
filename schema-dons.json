@@ -1,0 +1,34 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "Validation des dons de Noël solidaire",
+    "required": ["donneur", "produit", "categorie", "quantite", "dateReception"],
+    "additionalProperties": true,
+    "properties": {
+      "donneur": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Nom du donneur, obligatoire et non vide"
+      },
+      "produit": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Produit donné"
+      }, 
+      "categorie": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Catégorie du produit"
+      },
+      "quantite": {
+        "bsonType": "int",
+        "minimum": 1,
+        "description": "Quantité entière strictement positive"
+      },
+      "dateReception": {
+        "bsonType": "date",
+        "description": "Date de réception, renseignée par le serveur"
+      }
+    }
+  }
+}

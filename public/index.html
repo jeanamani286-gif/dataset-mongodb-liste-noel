@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noël solidaire : tableau de bord</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Noël solidaire</h1>
+    <p>Tableau de bord des besoins et gestion des dons</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Indicateurs</h2>
+      <div class="cartes">
+        <div class="carte"><span class="libelle">Lettres</span><span id="stat-lettres" class="valeur">-</span></div>
+        <div class="carte"><span class="libelle">Souhaits</span><span id="stat-souhaits" class="valeur">-</span></div>
+        <div class="carte"><span class="libelle">Jouets collectés / souhaits</span><span id="stat-collecte" class="valeur">-</span></div>
+      </div>
+    </section>
+
+    <section class="deux-colonnes">
+      <div>
+        <h2>Top 10 des produits demandés</h2>
+        <ol id="top-produits"></ol>
+      </div>
+      <div>
+        <h2>Catégories demandées</h2>
+        <ol id="categories"></ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ajouter un don</h2>
+      <form id="form-don">
+        <label>Donneur <input id="champ-donneur" type="text" required></label>
+        <label>Produit <input id="champ-produit" type="text" required></label>
+        <label>Catégorie <select id="champ-categorie" required></select></label>
+        <label>Quantité <input id="champ-quantite" type="number" min="1" step="1" value="1" required></label>
+        <button type="submit">Enregistrer le don</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="entete-liste">
+        <h2>Dons reçus</h2>
+        <label>Filtrer par catégorie
+          <select id="filtre-categorie"></select>
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Donneur</th>
+            <th>Produit</th>
+            <th>Catégorie</th>
+            <th>Quantité</th>
+            <th>Date de réception</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="table-dons"></tbody>
+      </table>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
