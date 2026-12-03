@@ -26,6 +26,44 @@ Puis ouvre http://localhost:3000 dans ton navigateur.
 - `lettres/` : lettres d'origine, par école et par classe
 - `package.json` : dépendances et script de lancement
 
+## Schéma des données
+
+### Collection `lettres`
+
+Une lettre par enfant, importée depuis les fichiers JSON de `lettres/`.
+
+| Champ | Type | Description |
+|---|---|---|
+| `prenom` | texte | Prénom de l'enfant |
+| `sexe` | texte | `M` ou `F` |
+| `age` | nombre | Âge de l'enfant |
+| `codePostal` | texte | Code postal |
+| `ecole` | texte | Nom de l'école |
+| `arrondissement` | texte | Ex. `Lyon 6e` |
+| `commentaire` | texte | Message libre de l'enfant |
+| `souhaits` | tableau | Liste des cadeaux demandés (voir ci-dessous) |
+
+Chaque élément de `souhaits` :
+
+| Champ | Type | Description |
+|---|---|---|
+| `produit` | texte | Nom du cadeau |
+| `categorie` | texte | Catégorie du cadeau |
+| `prix` | nombre | Prix indicatif |
+| `devise` | texte | Ex. `EUR` |
+
+### Collection `dons`
+
+Un document par don reçu. Les règles de validation sont dans `schema-dons.json`.
+
+| Champ | Type | Obligatoire | Règle |
+|---|---|---|---|
+| `donneur` | texte | oui | Non vide |
+| `produit` | texte | oui | Non vide |
+| `categorie` | texte | oui | Non vide |
+| `quantite` | entier | oui | Strictement positif |
+| `dateReception` | date | oui | Renseignée par le serveur |
+
 ## Routes API principales
 
 - `GET /api/lettres/nombre` : nombre de lettres
